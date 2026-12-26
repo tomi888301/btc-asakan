@@ -1,14 +1,22 @@
 // 新しい日報が公開URLで読めるようになってから、登録済みの端末へ通知する。
-// PUSH_CONFIG = {"publicKey","privateKey","subscriptions":[...]}
+// 通知の鍵と登録端末は push.enc.json に暗号化してあり、Secret の ASAKAN_PASS(合言葉)で開く。
 import fs from 'node:fs';
 import webpush from 'web-push';
 
-if (!process.env.PUSH_CONFIG) { console.log('PUSH_CONFIG が未設定のため通知しません'); process.exit(0); }
-const cfg = JSON.parse(process.env.PUSH_CONFIG);
+async function unlock(box, pass) {
+  const un = s => Buffer.from(s, 'base64');
+  const raw = await crypto.subtle.importKey('raw', Buffer.from(pass), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: un(box.salt), iterations: box.iter }, raw, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+  return JSON.parse(Buffer.from(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: un(box.iv) }, key, un(box.data))).toString());
+}
+
+const pass = process.env.ASAKAN_PASS?.trim();
+if (!pass) { console.log('Secret の ASAKAN_PASS が未設定のため通知しません'); process.exit(0); }
+const cfg = await unlock(JSON.parse(fs.readFileSync('push.enc.json')), pass);
+if (!cfg.subscriptions.length) { console.log('登録された端末がまだありません'); process.exit(0); }
 const [owner, repo] = process.env.GITHUB_REPOSITORY.split('/');
 const site = `https://${owner}.github.io/${repo}/`;
-const date = JSON.parse(fs.readFileSync('docs/reports.enc.json')).reportDate;
-const local = JSON.parse(fs.readFileSync('docs/reports.enc.json')).iv;
+const { reportDate: date, iv: local } = JSON.parse(fs.readFileSync('docs/reports.enc.json'));
 
 let live = false;
 for (let i = 0; i < 60 && !live; i++) {
