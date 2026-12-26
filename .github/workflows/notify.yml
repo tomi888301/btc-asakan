@@ -1,0 +1,20 @@
+name: notify
+on:
+  push:
+    branches: [main]
+    paths: [docs/reports.enc.json]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUSH_CONFIG: ${{ secrets.PUSH_CONFIG }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install --no-save --ignore-scripts web-push@3.6.7
+      - run: node notify.mjs
