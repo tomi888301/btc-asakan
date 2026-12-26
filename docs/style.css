@@ -1,0 +1,32 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f3ef);--mute:light-dark(#5c5c57,#a9a9a2);--plane:light-dark(#d8d8d4,#3a3a37);--deep:light-dark(#b9b9b3,#55554f);--edge:light-dark(#8f8f88,#7a7a74);--soft:light-dark(#f1f1ee,#262624);--hit:light-dark(#0b6b50,#5fd0a8);--miss:light-dark(#b3401f,#ff9a76);--y:#ffe600;--y2:#e0b800}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Hanken Grotesk","Hiragino Sans","Noto Sans JP","Yu Gothic",system-ui,sans-serif;overflow-x:clip;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+main,header div{max-width:720px;margin:auto;padding-inline:18px}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--plane);padding-top:env(safe-area-inset-top)}
+header div{display:flex;justify-content:space-between;align-items:center;min-height:50px;gap:12px}
+header a{color:inherit;text-decoration:none;font-weight:600;padding:11px 0}#status{font-size:13px;color:var(--mute)}
+h1{font-size:clamp(40px,12vw,58px);line-height:1.05;font-weight:500;letter-spacing:-.03em;margin:6px 0 4px;font-variant-numeric:tabular-nums}
+h2{font-size:21px;line-height:1.35;font-weight:700;margin:42px 0 10px;scroll-margin-top:120px}
+p{margin:8px 0}.mute{color:var(--mute);font-size:14px}.day{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.note{background:var(--soft);border-radius:10px;padding:14px 16px;margin:16px 0}.note p{margin:4px 0}
+ul{padding-left:1.2em;margin:6px 0}li{margin:5px 0}
+.fc{background:var(--soft);border-radius:10px;padding:16px;margin:18px 0}.fc p{margin:2px 0}.fc .call{font-size:20px;font-weight:600;line-height:1.4}.fc .rng{font-size:23px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn,button{font:inherit;font-weight:600;display:block;width:100%;min-height:48px;border:0;border-radius:10px;padding:10px 16px;background:var(--ink);color:var(--bg);text-align:center;text-decoration:none;cursor:pointer;margin-top:12px}button.sub{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+input,textarea{font:inherit;width:100%;min-height:48px;border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px 14px;margin-top:10px}
+:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
+svg{display:block;width:100%}svg text{font:13px "Hanken Grotesk","Hiragino Sans",sans-serif;fill:var(--mute);font-variant-numeric:tabular-nums}svg .k{fill:var(--ink);font-weight:600}svg .halo{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute)}.key i{display:inline-block;width:12px;height:12px;border:1px solid var(--edge);margin-right:5px;vertical-align:-1px}
+.v{font-size:13px;line-height:1.4;padding:3px 0;width:6.8em;display:inline-block;text-align:center;border-radius:6px;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--edge)}.v.hit,.m.hit{background:var(--hit);color:var(--bg);box-shadow:none}.v.miss,.m.miss{background:var(--miss);color:var(--bg);box-shadow:none}.v.wait{box-shadow:none;color:var(--mute)}
+.marks{display:flex;flex-wrap:wrap;gap:4px}.m{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;box-shadow:inset 0 0 0 1px var(--edge)}
+.list a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:62px;padding:8px 0;border-top:1px solid var(--plane);color:inherit;text-decoration:none}.list a:active{background:var(--soft)}
+.list b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.list small{display:block;font-size:13px;line-height:1.4;font-weight:400;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lesson{border-left:3px solid var(--ink);padding-left:14px;margin:16px 0}.lesson b{font-size:14px}
+dt{font-size:14px;font-weight:600;color:var(--mute);margin-top:18px}dl,dd{margin:0}dd p{margin:0 0 6px}
+details{border-top:1px solid var(--plane)}details:last-of-type{border-bottom:1px solid var(--plane)}summary{min-height:50px;padding:11px 0;font-weight:600;cursor:pointer}details>div{padding-bottom:16px}
+.toc{position:sticky;top:calc(51px + env(safe-area-inset-top));z-index:1;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:8px 18px;margin:20px -18px 0;border-bottom:1px solid var(--plane)}.toc button{flex:none;width:auto;margin:0;min-height:44px;font-size:14px;padding:6px 14px}
+.body h2{border-top:1px solid var(--plane);padding-top:22px}.body a{color:inherit}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.55;overflow-wrap:normal}td,th{border-top:1px solid var(--plane);padding:9px 10px 9px 0;text-align:left;vertical-align:top}.two td:first-child{width:7em;color:var(--mute)}.wide{min-width:460px}
+@media(max-width:560px){.card tr:first-child{display:none}.card tr{display:block;border-top:1px solid var(--plane);padding:10px 0}.card td{display:grid;grid-template-columns:6em minmax(0,1fr);border:0;padding:2px 0}.card td::before{content:attr(data-l);color:var(--mute);font-size:14px}.card td:first-child{font-weight:600}}
+nav{display:flex;justify-content:space-between;margin:36px 0}nav a{color:inherit;padding:12px 0}
+footer{color:var(--mute);font-size:13px;margin:36px 0 calc(32px + env(safe-area-inset-bottom))}

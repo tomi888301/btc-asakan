@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>BTC朝刊</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self' 'unsafe-inline';object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#1a1a19" media="(prefers-color-scheme:dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head>
+<body><header><div><a id="back" href="#top">BTC朝刊</a><b id="title"></b><span id="status"></span></div></header>
+<main>
+<section id="install" hidden><h2>ホーム画面に追加してください</h2>
+<svg viewBox="0 0 320 120" style="max-width:340px" role="img" aria-label="共有ボタン、ホーム画面に追加、アイコンの順"><g fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M34 42h-8v36h36V42h-8M44 62V22m-10 10 10-10 10 10"/><rect x="138" y="28" width="44" height="50" rx="8"/><path d="M160 42v22m-11-11h22M92 53h20m-7-7 7 7-7 7M206 53h20m-7-7 7 7-7 7"/></g><image href="icon-192.png" x="250" y="28" width="50" height="50"/><text x="44" y="106" text-anchor="middle">共有ボタン</text><text x="160" y="106" text-anchor="middle">画面に追加</text><text x="275" y="106" text-anchor="middle">ここから開く</text></svg>
+<ol><li>ブラウザの共有ボタン(Androidは右上のメニュー)を押す</li><li>「ホーム画面に追加」を選ぶ</li><li>ホーム画面の「BTC朝刊」から開き直す</li></ol>
+<p class="mute">合言葉と通知の設定は、追加したアイコンから開いた後に行います。</p><button id="stay" class="sub">追加せずにブラウザで読む</button></section>
+<form id="lock" hidden><h2>合言葉を入力してください</h2><p>この端末では次回から不要です。</p><input id="pass" type="password" autocomplete="current-password" aria-label="合言葉"><button>開く</button><button type="button" id="peek" class="sub">入力した文字を見る</button><p id="err" role="alert"></p></form>
+<section id="push" class="note" hidden><p><b>朝の日報を自動で保存しますか？</b></p><p>朝6時ごろに日報が届いたら、この端末に保存してお知らせします。</p><button id="pushOn">通知をオンにする</button><button id="pushNo" class="sub">あとで</button><p id="pushMsg" role="alert"></p><div id="codeBox" hidden><textarea id="code" rows="4" readonly aria-label="通知の登録コード"></textarea><button id="copy">コードをコピー</button><button id="sent" class="sub">Claudeに送りました</button></div></section>
+<p id="wait" class="mute">日報を取得しています…</p>
+<div id="view"></div><footer>情報提供のみを目的としています。投資判断はご自身で行ってください。</footer></main>
+<script src="config.js"></script><script src="store.js"></script><script src="app.js"></script><script src="main.js"></script></body></html>
